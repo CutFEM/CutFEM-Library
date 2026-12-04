@@ -22,6 +22,8 @@ CutFEM-Library. If not, see <https://www.gnu.org/licenses/>
 #include "../num/util.hpp"
 #include "expression.hpp"
 #include "../algoim/quadrature_general.hpp"
+#include <iomanip>
+#include <limits>
 
 // template<class F>
 // class FEMFunction;
@@ -29,6 +31,11 @@ CutFEM-Library. If not, see <https://www.gnu.org/licenses/>
 template <class F> class FunFEM;
 
 template <class F> class FEMTimeFunction;
+
+// Digits for the VTK output: enough to read every double back exactly. The data are declared as
+// "double" in the file headers. With the stream default of 6 significant digits, vertex coordinates
+// and field values were rounded to about 5e-7 relative, which shows when the files are used as data.
+static constexpr int paraviewPrecision = std::numeric_limits<double>::max_digits10;
 
 static double paraviewFormat(double x) {
     // return (fabs(x) < 1e-25)? util::fsign(x)*1e-25: x;
@@ -2036,11 +2043,12 @@ template <class M> class Paraview {
 template <class M> void Paraview<M>::writeFileMesh() {
 
     std::ofstream point(outFile_.c_str(), std::ofstream::out);
+    point << std::setprecision(paraviewPrecision);
     point << "# vtk DataFile Version 1.0" << std::endl
           << "unstructured Grid" << std::endl
           << "ASCII" << std::endl
           << "DATASET UNSTRUCTURED_GRID" << std::endl
-          << "POINTS " << mesh_data.nbNode() << " float " << std::endl;
+          << "POINTS " << mesh_data.nbNode() << " double " << std::endl;
 
     for (int k = 0; k < mesh_data.nbElement(); ++k) {
         for (int i = 0; i < mesh_data.mesh_node[k].size(); ++i) {
@@ -2101,9 +2109,10 @@ template <class M> void Paraview<M>::add(const std::shared_ptr<ExpressionVirtual
 template <class M> void Paraview<M>::writeFileScalarData(const ExpressionVirtual &fh, std::string name) {
 
     std::ofstream data(outFile_.c_str(), std::ofstream::out | std::ofstream::app);
+    data << std::setprecision(paraviewPrecision);
     if (nbDataFile == 0)
         data << "POINT_DATA " << mesh_data.nbNode() << std::endl;
-    data << "SCALARS " + name + " float" << std::endl;
+    data << "SCALARS " + name + " double" << std::endl;
     data << "LOOKUP_TABLE default" << std::endl;
 
     for (int k = 0; k < mesh_data.nbElement(); ++k) {
@@ -2124,9 +2133,10 @@ template <class M>
 void Paraview<M>::writeFileScalarData(const std::shared_ptr<ExpressionVirtual> &fh, std::string name) {
 
     std::ofstream data(outFile_.c_str(), std::ofstream::out | std::ofstream::app);
+    data << std::setprecision(paraviewPrecision);
     if (nbDataFile == 0)
         data << "POINT_DATA " << mesh_data.nbNode() << std::endl;
-    data << "SCALARS " + name + " float" << std::endl;
+    data << "SCALARS " + name + " double" << std::endl;
     data << "LOOKUP_TABLE default" << std::endl;
 
     for (int k = 0; k < mesh_data.nbElement(); ++k) {
@@ -2146,10 +2156,11 @@ void Paraview<M>::writeFileScalarData(const std::shared_ptr<ExpressionVirtual> &
 template <class M> void Paraview<M>::writeFileVectorData(Fun_h &fh, int c0, std::string name) {
 
     std::ofstream data(outFile_.c_str(), std::ofstream::out | std::ofstream::app);
+    data << std::setprecision(paraviewPrecision);
 
     if (nbDataFile == 0)
         data << "POINT_DATA " << mesh_data.nbNode() << std::endl;
-    data << "VECTORS " + name + " float" << std::endl;
+    data << "VECTORS " + name + " double" << std::endl;
 
     for (int k = 0; k < mesh_data.nbElement(); ++k) {
         auto k_dom = mesh_data.idx_in_Vh[k];
