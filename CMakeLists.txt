@@ -16,7 +16,7 @@ option(CUTFEM_BUILD_EXAMPLE "Build the cpp example" ON)
 option(CUTFEM_CREATE_DOCS "Build library documentation (requires Doxygen and Graphviz/Dot to be installed)" OFF)
 
 configure_file(cutFEMConfig.in cutFEMConfig.h)
-configure_file(cutFEMConfig.in ${CMAKE_CURRENT_SOURCE_DIR}/src/cutFEMConfig.h)
+configure_file(cutFEMConfig.in ${CMAKE_CURRENT_SOURCE_DIR}/cpp/cutFEMConfig.h)
 
 
 ## ##############################
@@ -39,7 +39,7 @@ if(${CUTFEM_CREATE_DOCS})
     add_subdirectory(Documentation/)
 endif()
 
-add_subdirectory(src/)
+add_subdirectory(cpp/)
 
 
 

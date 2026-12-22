@@ -10,7 +10,7 @@ find_path(CUTFEM_INCLUDE_DIR
     NAMES
         cutfem.hpp
     PATHS
-        /Users/thomasfrachon/Documents/code/cutfem/libcutfem/src/        
+        /Users/thomasfrachon/Documents/code/cutfem/libcutfem/cpp/        
         /afs/kth.se/home/f/r/frachon/Documents/code/CutFEM-Library/cpp
 )
 

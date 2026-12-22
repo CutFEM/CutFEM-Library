@@ -24,13 +24,13 @@ The main external numerical components are cut quadrature and linear algebra.
 | Built-in CG | `"cg"` uses the library's own map-to-CSR conversion and CG, optionally with Jacobi scaling. The CG implementation targets SPD systems. |
 | MPI | Used through `MPIcf` for assembly work splitting, reductions, MUMPS participation and solution broadcast. The local implementation is Open MPI. |
 | OpenMP | Optional assembly parallelism (`USE_OMP`). Disabled in the local CutFEM configuration, although external numerical libraries still bring an OpenMP runtime. |
-| Algoim | Bundled headers in `src/algoim/`, integrated through the Algoim geometry and assembly classes. Provides implicit-domain volume/surface quadrature and closest-point functionality. The selected driver/options determine which algorithms execute. |
+| Algoim | Bundled headers in `cpp/algoim/`, integrated through the Algoim geometry and assembly classes. Provides implicit-domain volume/surface quadrature and closest-point functionality. The selected driver/options determine which algorithms execute. |
 
 `USE_MPI`, `USE_MUMPS`, `USE_UMFPACK`, and `USE_LAPACK` are all ON in
 the inspected local CMake cache; `USE_OMP` is OFF. Enabling a backend makes it available;
 it does not mean every solve uses it. `ProblemOption::solver_name_` defaults to `"mumps"`.
 
-The old direct METIS/ParMETIS implementation in `src/parallel/partitioner.cpp` is not
+The old direct METIS/ParMETIS implementation in `cpp/parallel/partitioner.cpp` is not
 in `PARALLEL_SOURCES`; corresponding classes in its header are commented out. The current
 standard element loops split work by rank index (cyclic by default, optionally blocks),
 rather than invoking a graph mesh partitioner.
@@ -43,10 +43,10 @@ ParaView is an external viewer: the library writes VTK files itself.
 
 ## FE computation pipeline
 
-1. **Mesh and geometry.** `src/common/` provides background meshes, connectivity, reference
+1. **Mesh and geometry.** `cpp/common/` provides background meshes, connectivity, reference
    maps, level-set interfaces and active meshes. Active meshes retain the background cells
    relevant to the physical domain/interface; cutting need not remesh the background grid.
-2. **Spaces and coefficients.** `src/FESpace/` implements basis evaluation, derivatives,
+2. **Spaces and coefficients.** `cpp/FESpace/` implements basis evaluation, derivatives,
    transformations, local-to-global DOF numbering, FE functions (`FunFEM`) and cut spaces
    (`CutFESpace`). Compiled sources include Lagrange P0-P4, discontinuous P1-P3, RT0/RT2,
    BDM1, Ned0 and P2BR; support depends on mesh/dimension. A declaration in `DataFE` is
@@ -87,11 +87,11 @@ CutFEM mesh + FE basis + weak form
 
 ## Evidence and limits
 
-- Inspected source: [CMake options](../CMakeLists.txt), [package configuration](../src/CMakeLists.txt),
-  [solver target](../src/solver/CMakeLists.txt), [MUMPS finder](../cmake/FindMUMPS.cmake),
-  [solver dispatch](../src/solver/solver.cpp), [MUMPS MPI wrapper](../src/solver/solverMumpsMPI.cpp),
-  [assembly](../src/problem/baseProblem_Function.hpp), [matrix storage](../src/problem/problem.hpp),
-  [rank loops](../src/parallel/cfmpi.hpp), [FE target](../src/FESpace/CMakeLists.txt).
+- Inspected source: [CMake options](../CMakeLists.txt), [package configuration](../cpp/CMakeLists.txt),
+  [solver target](../cpp/solver/CMakeLists.txt), [MUMPS finder](../cmake/FindMUMPS.cmake),
+  [solver dispatch](../cpp/solver/solver.cpp), [MUMPS MPI wrapper](../cpp/solver/solverMumpsMPI.cpp),
+  [assembly](../cpp/problem/baseProblem_Function.hpp), [matrix storage](../cpp/problem/problem.hpp),
+  [rank loops](../cpp/parallel/cfmpi.hpp), [FE target](../cpp/FESpace/CMakeLists.txt).
 - Inspected the existing local `build/CMakeCache.txt`, generated link commands, and Mach-O
   dependencies with `otool -L`. Link commands list more libraries than the resulting binary's
   direct dependencies because unused direct dependencies can be stripped and dependencies

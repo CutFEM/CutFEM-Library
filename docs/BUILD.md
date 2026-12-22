@@ -14,7 +14,7 @@ for a fresh checkout. Do not silently reconfigure a running production build.
 
 ## Generated configuration header
 
-The configure step writes `src/cutFEMConfig.h` (ignored by Git) into the source tree, and `cfmpi.hpp`
+The configure step writes `cpp/cutFEMConfig.h` (ignored by Git) into the source tree, and `cfmpi.hpp`
 includes it from there, so the library binary directory can be anywhere. Library builds that need
 different options use a separate source checkout.
 

@@ -1,8 +1,8 @@
 # Experimental direct SVD fit for 2D Algoim surface moments
 
 This describes the current `Mesh2` triangle implementation in
-`src/problem/AlgoimCutFEM.tpp`, controlled by `ProblemOption` in
-`src/solver/solver.hpp`. It is an implementation description, not an
+`cpp/problem/AlgoimCutFEM.tpp`, controlled by `ProblemOption` in
+`cpp/solver/solver.hpp`. It is an implementation description, not an
 accuracy theorem. The direct SVD fit is opt-in through
 `algoim_ibp_surface_svd_`; the default is the older Gram-matrix fit.
 The SVD option compares both candidates and may return the legacy one.
