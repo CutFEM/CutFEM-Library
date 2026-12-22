@@ -84,7 +84,7 @@ cluster (1.0 x 10^6 and 3.7 x 10^6 unknowns) and are given in `data/angles_level
 
 ## *A High-Order Conservative Cut Finite Element Method for Problems in Time-Dependent Domains*, 2024, S. Myrbäck, S. Zahedi.
 
-This paper presents a conservative space-time CutFEM for solving convection-diffusion equations in bulk, or bulk-surface domains.[Link here](https://www.sciencedirect.com/science/article/pii/S0045782524005012)
+This paper presents a conservative space-time CutFEM for solving convection-diffusion equations in bulk, or bulk-surface domains. [Link here](https://www.sciencedirect.com/science/article/pii/S0045782524005012)
 
 The files are located in [src/example/convection_diffusion](src/example/convection_diffusion/) and consist of two files: [bulk.cpp](src/example/convection_diffusion/bulk.cpp), and [coupled.cpp](src/example/convection_diffusion/coupled.cpp).
 
