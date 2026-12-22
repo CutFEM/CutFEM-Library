@@ -9,4 +9,7 @@ __pycache__/
 *.pyc
 CMakeUserPresets*.json
 *.local.json
-/src/cutFEMConfig.h
+/cpp/cutFEMConfig.h
+AGENTS.md
+CLAUDE.md
+.claude/
