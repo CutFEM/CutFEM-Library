@@ -1,0 +1,12 @@
+/build
+*.dat
+*.vtk
+# Workspace-local tools and configuration
+.DS_Store
+.idea/
+.vscode/
+__pycache__/
+*.pyc
+CMakeUserPresets*.json
+*.local.json
+/src/cutFEMConfig.h

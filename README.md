@@ -5,8 +5,8 @@ This library contains implementations of CutFEM algorithms on simple numerical e
 # Installing the CutFEM Library
 
 1. **Install dependencies**
-    * For default configuration, you need to install Cmake and UMFPACK. You need to be able to run C++20, so make sure you have a compatible compiler.
-    * To use e.g. MUMPS, you need to install mumps and mpi.
+    * For the default configuration, you need CMake, a C++20 compiler (tested: GCC 10, Clang 15 and 19; GCC 9 is too old), MPI, MUMPS, SuiteSparse (UMFPACK), OpenBLAS and LAPACKE.
+    * Gmsh (library and header `gmsh.h`) is optional; some examples (e.g. the Maxwell source problems) are only built if it is found.
 
 2. **Clone**
     ```
@@ -20,22 +20,73 @@ This library contains implementations of CutFEM algorithms on simple numerical e
     cmake ..
     ```
 4. **Compile** \
-    If you want to compile all files in the [cpp/example](cpp/example) folder, write ```make```.
+    If you want to compile all files in the [src/example](src/example) folder, write ```make```.
 
 5. **Run**
    Compiling creates an executable file in the ```build/bin``` folder. To run a file with executable name ```<ex_name>``` run the code by writing ```./bin/<ex_name>```.
 
-7. **Other settings** \
+6. **Other settings** \
     If you want to configure the library with other settings, such as being able to use mumps for solving linear systems, you can change the settings in the [CMakeLists.txt](CMakeLists.txt) file.
 
 
 # Reproducing data
 
-### *A High-Order Conservative Cut Finite Element Method for Problems in Time-Dependent Domains*, 2024, S. Myrbäck, S. Zahedi.
 
-This paper presents a conservative space-time CutFEM for solving convection-diffusion equations in bulk, or bulk-surface domains.
+## *Cut finite element methods for Maxwell's equations and the role of boundary condition treatment*, 2026, S. Myrbäck, E. Nilsson, S. Zahedi.
 
-The files are located in [cpp/example/convection_diffusion](cpp/example/convection_diffusion/) and consist of two files: [bulk.cpp](cpp/example/convection_diffusion/bulk.cpp), and [coupled.cpp](cpp/example/convection_diffusion/coupled.cpp).
+This paper investigates two problems: the time-harmonic Maxwell source and eigenvalue problems.
+
+* **Source problem.** The C++ files are located in [src/example/maxwell/](src/example/maxwell/), one for each method: ```wave_source.cpp```, ```kikuchi_source.cpp``` and ```3field_source.cpp```. The options (`#define unfitted` or `#define fitted`) are set by `#define` lines before `main` in each file. These files need Gmsh. The data and the code for generating the figures corresponding to these files are found in [src/example/maxwell/data/source_figures.ipynb](src/example/maxwell/data/source_figures.ipynb).
+* **Eigenvalue problem.** `eigenvalues.cpp` assembles the matrices `A`, `B` of `A x = k^2 B x`, and `reproduce.py` runs it for all 19 cases of the paper (methods Wave, Kikuchi and three-field; cut and fitted meshes; the sphere, and the spherical shell with both the standard and the reversed boundary condition) and computes the eigenvalues and eigenspace angles with SLEPc. The files of a complete run are in [src/example/maxwell/data/](src/example/maxwell/data/).
+
+### Requirements
+* **C++**: C++20 compiler (GCC >= 10 or Clang), CMake, MPI, MUMPS, SuiteSparse (UMFPACK), OpenBLAS, LAPACKE.
+  Gmsh is needed for the source-problem files; for `eigenvalues` it is optional (only to regenerate
+  fitted-ball meshes; the meshes used are in `src/example/maxwell/meshes/`).
+* **Python**: Python 3 with `numpy`, `scipy`, `matplotlib`, and `petsc4py` + `slepc4py` built against a
+  PETSc configured with MUMPS (used: Python 3.12, PETSc 3.21, slepc4py 3.21).
+
+### Build and run the C++ files
+Follow the installation steps above. The Maxwell files are built from the `build` folder with
+```
+make -j8 eigenvalues wave_source kikuchi_source 3field_source
+./bin/wave_source
+```
+(`./bin/kikuchi_source`, `./bin/3field_source`). Results are written to `../output_files/maxwell/`
+relative to the folder it is run from. `eigenvalues` takes command-line arguments and is normally run by `reproduce.py` below.
+
+System directories, `/usr/local` and `/opt/homebrew` are searched. If a dependency is installed
+elsewhere (a conda environment, a cluster module, ...), add its prefix:
+`cmake .. -DCMAKE_PREFIX_PATH=<prefix>` (`MUMPS_DIR=<prefix>` also works for MUMPS). Library paths
+can also be set by editing the search hints in `cmake/FindMUMPS.cmake`, `cmake/FindLAPACKE.cmake` and
+the UMFPACK block of `src/solver/CMakeLists.txt`, or given directly, e.g.
+`-DMUMPS_INCLUDE_DIR=... -DMUMPS_DMUMPS_LIBRARY=...`.
+
+### Run python scripts
+From the repository root, after building `eigenvalues`:
+```
+python src/example/maxwell/reproduce.py all --out results
+```
+
+### Output (in `results/`)
+
+* `reference_eigenvalues.csv`: geometry, cluster, k2, multiplicity (exact eigenvalues)
+* `eigenvalues.csv`: case, geometry, method, bc, level, h, ndof, target, nev, rank, k2 (eigenvalues
+  returned by the shift-and-invert solve with shift `target`; the kernel is omitted)
+* `spectrum_summary.csv`: case, level, h, ndof, target, nev, n_kernel, n_negative
+* `angles.csv`: case, level, h, ndof, cluster, k2_exact, sin_theta, best_approximation,
+  n_eig_in_0.01_11 (eigenspace error and eigenvalue count of the sphere)
+* `tables/*.tex`, `figures/sphere_eigen_combined.pdf`: the tables and figure of the paper
+
+The files of a complete run are in `src/example/maxwell/data/`. The sphere results for `h = pi/96` were computed on a
+cluster (1.0 x 10^6 and 3.7 x 10^6 unknowns) and are given in `data/angles_level3_cluster.csv`;
+`reproduce.py` does not recompute them. See [src/example/maxwell/data/README.md](src/example/maxwell/data/README.md).
+
+## *A High-Order Conservative Cut Finite Element Method for Problems in Time-Dependent Domains*, 2024, S. Myrbäck, S. Zahedi.
+
+This paper presents a conservative space-time CutFEM for solving convection-diffusion equations in bulk, or bulk-surface domains.[Link here](https://www.sciencedirect.com/science/article/pii/S0045782524005012)
+
+The files are located in [src/example/convection_diffusion](src/example/convection_diffusion/) and consist of two files: [bulk.cpp](src/example/convection_diffusion/bulk.cpp), and [coupled.cpp](src/example/convection_diffusion/coupled.cpp).
 
 To run them you first need to build them, by writing e.g. ```make -j4 bulk```, unless you've already built them when installing the library above.
 
@@ -71,7 +122,7 @@ Stabilization constants, macroelement parameters, number of quadrature nodes in 
 Convergence history is printed both in the terminal and in the files "output_bulk.dat" and "output_coupled.dat". 
 
 
-### *A divergence preserving cut finite element method for Darcy flow*, 2024, Thomas Frachon, Erik Nilsson, Sara Zahedi
+## *A divergence preserving cut finite element method for Darcy flow*, 2024, Thomas Frachon, Erik Nilsson, Sara Zahedi
 To create the Darcy problem to reproduce results using Python:
 1 - All options can be OFF apart from CUTFEM_BUILD_PYTHON_WRAPPER
 2. "cmake ..; make -j4;"

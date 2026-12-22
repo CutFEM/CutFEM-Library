@@ -39,7 +39,7 @@ evidence, locate the relevant private project through the machine's path map.
   scalar `c`; that comparison must include every factor of the term (parameter lists `coefu`/
   `coefv` and `pfunU`/`pfunV` included). Only exactly cancelled items are dropped, and a fully
   cancelled list keeps one zero item because assembly takes the FE space from `VF[0]`.
-  `cpp/example/tests/test_itemvf_reduce.cpp` checks this.
+  `src/example/tests/test_itemvf_reduce.cpp` checks this.
 - Structured GridPhi evaluation must address the explicitly resolved FE element rather than
   relying on mutable cached-element state in FunFEM.
 - Maintain MPI-consistent replicated geometry/fallback data when every rank evaluates a

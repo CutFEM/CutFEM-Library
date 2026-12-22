@@ -1,0 +1,28 @@
+Three-field eigenvalues in (0.01, 11], counted with multiplicity.
+Run on the "nine" computer at the mathematics department at KTH, 
+2026-11-26, from the saved nx=13,25,49,97 matrices.
+
+Levels 0--2: change in negative inertia of A - sigma B between sigma=0.01 and 11.
+The mass matrix B is positive semidefinite and supported on the primary-field block.
+Both shifted factorizations had zero zero-pivots at every completed level.
+
+level 0, shift 0.01: inertia (5297, 0, 4755)
+level 0, shift 11:   inertia (5300, 0, 4752)
+level 0 count: 3
+
+level 1, shift 0.01: inertia (35189, 0, 32013)
+level 1, shift 11:   inertia (35192, 0, 32010)
+level 1 count: 3
+
+level 2, shift 0.01: inertia (252585, 0, 231429)
+level 2, shift 11:   inertia (252588, 0, 231426)
+level 2 count: 3
+
+The exhaustive level-3 inertia run was stopped during preprocessing at the user's request
+because of its cost. The saved targeted solve in vec.txt returns 35 nonzero eigenvalues
+from 6.86879 to 34.14197. Exactly three lie in (0.01, 11]:
+6.86879, 6.86895, 6.86907. The next returned eigenvalue is 13.66174.
+
+Reported paper row: 3 / 3 / 3 / 3.
+The first three entries are exhaustive inertia counts; the fourth is from the saved
+targeted spectrum and is not an exhaustive inertia count.

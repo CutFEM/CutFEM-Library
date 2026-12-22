@@ -1,0 +1,7 @@
+case,level,h,ndof,cluster,k2_exact,sin_theta,best_approximation,n_eig_in_0.01_11,n_eig_source
+ball_cut_wave,3,0.0327249235,1036223,TM1,6.8646486219,2.46e-01,2.26e-02,230,inertia (exhaustive)
+ball_cut_wave,3,0.0327249235,1036223,TM2,13.6589790768,4.35e-01,4.25e-02,,
+ball_cut_wave,3,0.0327249235,1036223,TE1,18.4117366434,8.79e-02,4.96e-02,,
+ball_cut_threefield,3,0.0327249235,3653778,TM1,6.8646486219,2.47e-02,2.35e-02,3,"targeted solve, not exhaustive"
+ball_cut_threefield,3,0.0327249235,3653778,TM2,13.6589790768,3.06e-02,2.92e-02,,
+ball_cut_threefield,3,0.0327249235,3653778,TE1,18.4117366434,3.83e-02,3.66e-02,,

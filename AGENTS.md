@@ -17,10 +17,10 @@ authorization; never stage or commit pre-existing changes as part of an unrelate
 
 ## Library orientation
 
-- `cpp/common/`: meshes, geometry, quadrature, active interfaces, common data.
-- `cpp/FESpace/`: finite elements, FE functions, operators and expressions.
-- `cpp/problem/`: weak forms, assembly and CutFEM contributions.
-- `cpp/solver/`, `cpp/parallel/`: solvers and MPI/OpenMP integration.
+- `src/common/`: meshes, geometry, quadrature, active interfaces, common data.
+- `src/FESpace/`: finite elements, FE functions, operators and expressions.
+- `src/problem/`: weak forms, assembly and CutFEM contributions.
+- `src/solver/`, `src/parallel/`: solvers and MPI/OpenMP integration.
 - `docs/BUILD.md`: existing library build conventions and local presets.
 - `docs/RESEARCH_INVARIANTS.md`: compact reusable invariants from current research drivers.
 
