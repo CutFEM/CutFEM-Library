@@ -2,14 +2,14 @@
 """Reproduce the Maxwell eigenvalue experiments of the paper: sphere and spherical shell,
 wave / Kikuchi / three-field formulations, fitted and cut (unfitted) meshes.
 
-Requirements: numpy, scipy, matplotlib, and petsc4py + slepc4py built with MUMPS.
+Requirements: numpy, scipy, and petsc4py + slepc4py built with MUMPS.
 The C++ driver is `eigenvalues` (eigenvalues.cpp in this directory); build it first
 (`make eigenvalues`, executable `build/bin/eigenvalues`).
 
     python reproduce.py assemble    --exe <build>/bin/eigenvalues --out results [--mesh-dir meshes]
     python reproduce.py eigenvalues --out results      # -> results/eigenvalues.csv, spectrum_summary.csv
     python reproduce.py angles      --out results      # -> results/angles.csv
-    python reproduce.py tables      --out results      # -> results/tables/*.tex, figures/*.pdf
+    python reproduce.py tables      --out results      # -> results/tables/*.tex
     python reproduce.py all         --exe ... --out results
 
 `assemble` runs the driver once per case below (the matrices land in results/raw/<case>/, which
@@ -21,7 +21,8 @@ the tables). The sphere cases at level 3 (h = pi/96, about 1e6 unknowns for the 
 results are read by `tables` from `angles_level3_cluster.csv`, if that file is in the results directory.
 Levels 0-2 run on a laptop (16 GB).
 
-The results are tidy CSV files, the data behind the tables and figures of the paper:
+The results are tidy CSV files, the data behind the tables and figures of the paper (the figures are
+drawn by the notebooks in data/, e.g. sphere_eigen.ipynb reads angles.csv):
   reference_eigenvalues.csv  exact eigenvalues, from the roots of spherical Bessel functions
   eigenvalues.csv            every eigenvalue returned by a shift-and-invert solve, per case and level
   spectrum_summary.csv       number of unknowns, kernel and negative eigenvalues per solve
@@ -371,7 +372,7 @@ def step_angles(args):
 
 
 # ----------------------------------------------------------------------------------------------
-# Tables and figures from the CSV files
+# Tables from the CSV files
 # ----------------------------------------------------------------------------------------------
 def read_eigenvalues(out):
     data = {}
@@ -391,9 +392,10 @@ def fmt(x, digits=6):
 
 
 def tabular(spec, header, rows):
-    lines = [f"\\begin{{tabular}}{{{spec}}}", "  " + " & ".join(header) + " \\\\\\hline"]
+    """A tabular environment with booktabs rules (the LaTeX document needs \\usepackage{booktabs})."""
+    lines = [f"\\begin{{tabular}}{{{spec}}}", "  \\toprule", "  " + " & ".join(header) + " \\\\", "  \\midrule"]
     lines += ["  " + " & ".join(r) + " \\\\" for r in rows]
-    lines.append("\\end{tabular}")
+    lines += ["  \\bottomrule", "\\end{tabular}"]
     return "\n".join(lines) + "\n"
 
 
@@ -425,7 +427,7 @@ def step_tables(args):
     if all((c, level) in data for c in cases):
         write("sphere_eigenvalues.tex", combine(columns(cases, ref),
               ["Reference", "Wave (FEM)", "Wave (CutFEM)", "Kikuchi (FEM)", "Kikuchi (CutFEM)", "Three-field (FEM)", "Three-field (CutFEM)"],
-              "c||c|c||c|c||c|c"))
+              r"c@{\quad}cc@{\quad}cc@{\quad}cc"))
 
     # sphere, fitted, Nitsche: smallest eigenvalue of each of the first three clusters
     cases = ["ball_fitted_wave_nitsche", "ball_fitted_kikuchi_nitsche_weak_p", "ball_fitted_kikuchi_nitsche_strong_p"]
@@ -443,13 +445,13 @@ def step_tables(args):
     if all((c, level) in data for c in cases):
         write("shell_eigenvalues.tex", combine(columns(cases, ref),
               ["Reference", "Wave (FEM)", "Wave (CutFEM)", "Kikuchi (FEM)", "Kikuchi (CutFEM)", "Three-field (FEM)", "Three-field (CutFEM)"],
-              "c||c|c||c|c||c|c"))
+              r"c@{\quad}cc@{\quad}cc@{\quad}cc"))
     cases = ["shell_cut_wave_pec", "shell_cut_kikuchi_pec", "shell_cut_threefield_pec"]
     if all((c, level) in data for c in cases):
         write("shell_reversed_eigenvalues.tex", combine(columns(cases, ref),
-              ["Reference", "Wave (CutFEM)", "Kikuchi (CutFEM)", "Three-field (CutFEM)"], "c||c|c|c"))
+              ["Reference", "Wave (CutFEM)", "Kikuchi (CutFEM)", "Three-field (CutFEM)"], r"c@{\qquad}ccc"))
 
-    # eigenspace angles: robustness table and figure. Level 3 (h = pi/96) cannot be recomputed on a laptop;
+    # eigenspace angles: robustness table. Level 3 (h = pi/96) cannot be recomputed on a laptop;
     # if `angles_level3_cluster.csv` (archived cluster results, same columns) is in the results directory it
     # supplies that column, and a count that did not come from an exhaustive inertia count is marked with *.
     rows = []
@@ -483,37 +485,6 @@ def step_tables(args):
             body.append([f"\\# {label} eigenvalues in $(10^{{-2}},11]$"] + count(case))
         if body:
             write("sphere_robustness.tex", tabular("l" + "c" * len(levels), ["$h$"] + h, body))
-        make_figure(tm1, levels, out)
-
-
-def make_figure(tm1, levels, out):
-    import matplotlib
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
-    hs = [math.pi / (12 * 2 ** lv) for lv in levels]
-    panels = [("Fitted", ["ball_fitted_wave", "ball_fitted_kikuchi", "ball_fitted_threefield"], 0.8),
-              ("Unfitted", ["ball_cut_wave", "ball_cut_kikuchi", "ball_cut_threefield"], 0.6)]
-    styles = [("Wave", "s", "C2"), ("Kikuchi", "o", "C3"), ("3-field", "^", "C0")]
-    if not all((c, lv) in tm1 for _, cs, _ in panels for c in cs for lv in levels[:3]):
-        return
-    fig, axes = plt.subplots(1, 2, figsize=(13, 5), sharey=True)
-    for ax, (title, cs, slope) in zip(axes, panels):
-        ax.set_title(title, fontsize=26)
-        for case, (label, marker, color) in zip(cs, styles):
-            ax.loglog(hs[:3], [float(tm1[(case, lv)]["sin_theta"]) for lv in levels[:3]], marker=marker, label=label,
-                      markersize=15, markeredgewidth=1, markerfacecolor="None", color=color)
-        ax.loglog(hs[:3], slope * np.array(hs[:3]), label=r"$\mathcal{O}(h)$", color="black")
-        ax.set_xlabel(r"$h$")
-        ax.grid()
-        ax.set_xlim([0.05, 0.35])
-        ax.set_ylim([1e-2, 1.5])
-    axes[0].set_ylabel(r"$\sin\theta$")
-    handles, labels = axes[0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="lower center", ncols=4, bbox_to_anchor=(0.5, -0.1), fontsize=20, frameon=False)
-    fig.tight_layout()
-    (out / "figures").mkdir(exist_ok=True)
-    fig.savefig(out / "figures" / "sphere_eigen_combined.pdf", bbox_inches="tight")
-    print(f"wrote {out / 'figures' / 'sphere_eigen_combined.pdf'}")
 
 
 # ----------------------------------------------------------------------------------------------

@@ -17,8 +17,10 @@ This library contains implementations of CutFEM algorithms on simple numerical e
     cd CutFEM-Library
     mkdir build
     cd build
-    cmake ..
+    cmake .. -DCMAKE_CXX_FLAGS=-O2
     ```
+    By default, the library is not configured in optimized mode, hence adding the -O2 flag makes the code significantly faster. 
+    
 4. **Compile** \
     If you want to compile all files in the [cpp/example](cpp/example) folder, write ```make```.
 
@@ -43,8 +45,9 @@ This paper investigates two problems: the time-harmonic Maxwell source and eigen
 * **C++**: C++20 compiler (GCC >= 10 or Clang), CMake, MPI, MUMPS, SuiteSparse (UMFPACK), OpenBLAS, LAPACKE.
   Gmsh is needed for the source-problem files; for `eigenvalues` it is optional (only to regenerate
   fitted-ball meshes; the meshes used are in `cpp/example/maxwell/meshes/`).
-* **Python**: Python 3 with `numpy`, `scipy`, `matplotlib`, and `petsc4py` + `slepc4py` built against a
-  PETSc configured with MUMPS (used: Python 3.12, PETSc 3.21, slepc4py 3.21).
+* **Python**: Python 3 with `numpy`, `scipy`, and `petsc4py` + `slepc4py` built against a
+  PETSc configured with MUMPS (used: Python 3.12, PETSc 3.21, slepc4py 3.21). The figure notebooks in
+  `cpp/example/maxwell/data/` also need `matplotlib`, Jupyter and LaTeX with the `libertine` and `libertinust1math` packages.
 
 ### Build and run the C++ files
 Follow the installation steps above. The Maxwell files are built from the `build` folder with
@@ -76,7 +79,7 @@ python cpp/example/maxwell/reproduce.py all --out results
 * `spectrum_summary.csv`: case, level, h, ndof, target, nev, n_kernel, n_negative
 * `angles.csv`: case, level, h, ndof, cluster, k2_exact, sin_theta, best_approximation,
   n_eig_in_0.01_11 (eigenspace error and eigenvalue count of the sphere)
-* `tables/*.tex`, `figures/sphere_eigen_combined.pdf`: the tables and figure of the paper
+* `tables/*.tex`: the tables of the paper; `figures/sphere_eigen_combined.pdf`: its eigenspace-angle figure, redrawn from `angles.csv` by `sphere_eigen.ipynb`
 
 The files of a complete run are in `cpp/example/maxwell/data/`. The sphere results for `h = pi/96` were computed on a
 cluster (1.0 x 10^6 and 3.7 x 10^6 unknowns) and are given in `data/angles_level3_cluster.csv`;
