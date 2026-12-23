@@ -3,10 +3,10 @@
 wave / Kikuchi / three-field formulations, fitted and cut (unfitted) meshes.
 
 Requirements: numpy, scipy, and petsc4py + slepc4py built with MUMPS.
-The C++ driver is `eigenvalues` (eigenvalues.cpp in this directory); build it first
+The C++ driver is `eigenvalues` (cpp/example/maxwell/eigenvalues.cpp); build it first
 (`make eigenvalues`, executable `build/bin/eigenvalues`).
 
-    python reproduce.py assemble    --exe <build>/bin/eigenvalues --out results [--mesh-dir meshes]
+    python reproduce.py assemble    --exe <build>/bin/eigenvalues --out results [--mesh-dir <dir>]
     python reproduce.py eigenvalues --out results      # -> results/eigenvalues.csv, spectrum_summary.csv
     python reproduce.py angles      --out results      # -> results/angles.csv
     python reproduce.py tables      --out results      # -> results/tables/*.tex
@@ -22,7 +22,7 @@ results are read by `tables` from `angles_level3_cluster.csv`, if that file is i
 Levels 0-2 run on a laptop (16 GB).
 
 The results are tidy CSV files, the data behind the tables and figures of the paper (the figures are
-drawn by the notebooks in data/, e.g. sphere_eigen.ipynb reads angles.csv):
+drawn by the notebooks in data/maxwell/, e.g. sphere_eigen.ipynb reads angles.csv):
   reference_eigenvalues.csv  exact eigenvalues, from the roots of spherical Bessel functions
   eigenvalues.csv            every eigenvalue returned by a shift-and-invert solve, per case and level
   spectrum_summary.csv       number of unknowns, kernel and negative eigenvalues per solve
@@ -40,7 +40,8 @@ from pathlib import Path
 import numpy as np
 import scipy.sparse as sp
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parent      # <repository>/python/maxwell
+REPO = HERE.parents[1]
 
 R_BALL = math.pi / 3          # radius of the ball, outer radius of the shell
 R_INNER = math.pi / 5         # inner radius of the shell
@@ -492,9 +493,9 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("step", choices=["assemble", "eigenvalues", "angles", "tables", "all"])
     ap.add_argument("--out", default="results", help="results directory (default: results)")
-    ap.add_argument("--exe", help="the eigenvalues driver (default: <repository>/build/bin/eigenvalues, if this script is in cpp/example/maxwell)")
-    ap.add_argument("--mesh-dir", default=str(HERE / "meshes"),
-                    help="directory with spherical_shell_<level>.mesh and ball_<level>.mesh (default: meshes next to this script)")
+    ap.add_argument("--exe", help="the eigenvalues driver (default: <repository>/build/bin/eigenvalues)")
+    ap.add_argument("--mesh-dir", default=str(REPO / "meshes" / "maxwell"),
+                    help="directory with spherical_shell_<level>.mesh and ball_<level>.mesh (default: meshes/maxwell of the repository)")
     ap.add_argument("--cases", nargs="*", help="restrict to these case ids")
     ap.add_argument("--levels", type=int, help="number of mesh levels (default: per case)")
     ap.add_argument("--eig-levels", type=int, nargs="*", default=[1], help="levels solved by `eigenvalues` (default: 1)")
@@ -507,7 +508,7 @@ def main():
             sys.exit(f"unknown cases {unknown}; known: {', '.join(BY_ID)}")
     if args.step in ("assemble", "all"):
         if not args.exe:
-            default = HERE.parents[2] / "build" / "bin" / "eigenvalues"
+            default = REPO / "build" / "bin" / "eigenvalues"
             if not default.exists():
                 sys.exit("--exe <path to the eigenvalues executable> is required for the assemble step")
             args.exe = default

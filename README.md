@@ -46,16 +46,16 @@ The code used for this paper is version 1.0.0, archived on Zenodo (https://doi.o
 
 This paper investigates two problems: the time-harmonic Maxwell source and eigenvalue problems.
 
-* **Source problem.** The C++ files are located in [cpp/example/maxwell/](cpp/example/maxwell/), one for each method: ```wave_source.cpp```, ```kikuchi_source.cpp``` and ```3field_source.cpp```. The options (`#define unfitted` or `#define fitted`) are set by `#define` lines before `main` in each file. These files need Gmsh. The data and the code for generating the figures corresponding to these files are found in [cpp/example/maxwell/data/source_figures.ipynb](cpp/example/maxwell/data/source_figures.ipynb).
-* **Eigenvalue problem.** `eigenvalues.cpp` assembles the matrices `A`, `B` of `A x = k^2 B x`, and `reproduce.py` runs it for all 19 cases of the paper (methods Wave, Kikuchi and three-field; cut and fitted meshes; the sphere, and the spherical shell with both the standard and the reversed boundary condition) and computes the eigenvalues and eigenspace angles with SLEPc. The files of a complete run are in [cpp/example/maxwell/data/](cpp/example/maxwell/data/).
+* **Source problem.** The C++ files are located in [cpp/example/maxwell/](cpp/example/maxwell/), one for each method: ```wave_source.cpp```, ```kikuchi_source.cpp``` and ```3field_source.cpp```. The options (`#define unfitted` or `#define fitted`) are set by `#define` lines before `main` in each file. These files need Gmsh. The data and the code for generating the figures corresponding to these files are found in [data/maxwell/source_figures.ipynb](data/maxwell/source_figures.ipynb).
+* **Eigenvalue problem.** `eigenvalues.cpp` assembles the matrices `A`, `B` of `A x = k^2 B x`, and [python/maxwell/reproduce.py](python/maxwell/reproduce.py) runs it for all 19 cases of the paper (methods Wave, Kikuchi and three-field; cut and fitted meshes; the sphere, and the spherical shell with both the standard and the reversed boundary condition) and computes the eigenvalues and eigenspace angles with SLEPc. The files of a complete run are in [data/maxwell/](data/maxwell/).
 
 ### Requirements
 * **C++**: C++20 compiler (GCC >= 10 or Clang), CMake, MPI, MUMPS, SuiteSparse (UMFPACK), OpenBLAS, LAPACKE.
   Gmsh is needed for the source-problem files; for `eigenvalues` it is optional (only to regenerate
-  fitted-ball meshes; the meshes used are in `cpp/example/maxwell/meshes/`).
+  fitted-ball meshes; the meshes used are in `meshes/maxwell/`).
 * **Python**: Python 3 with `numpy`, `scipy`, and `petsc4py` + `slepc4py` built against a
   PETSc configured with MUMPS (used: Python 3.12, PETSc 3.21, slepc4py 3.21). The figure notebooks in
-  `cpp/example/maxwell/data/` also need `matplotlib`, Jupyter and LaTeX with the `libertine` and `libertinust1math` packages.
+  `data/maxwell/` also need `matplotlib`, Jupyter and LaTeX with the `libertine` and `libertinust1math` packages.
 
 ### Build and run the C++ files
 Follow the installation steps above. The Maxwell files are built from the `build` folder with
@@ -76,7 +76,7 @@ the UMFPACK block of `cpp/solver/CMakeLists.txt`, or given directly, e.g.
 ### Run python scripts
 From the repository root, after building `eigenvalues`:
 ```
-python cpp/example/maxwell/reproduce.py all --out results
+python python/maxwell/reproduce.py all --out results
 ```
 
 ### Output (in `results/`)
@@ -89,9 +89,9 @@ python cpp/example/maxwell/reproduce.py all --out results
   n_eig_in_0.01_11 (eigenspace error and eigenvalue count of the sphere)
 * `tables/*.tex`: the tables of the paper; `figures/sphere_eigen_combined.pdf`: its eigenspace-angle figure, redrawn from `angles.csv` by `sphere_eigen.ipynb`
 
-The files of a complete run are in `cpp/example/maxwell/data/`. The sphere results for `h = pi/96` were computed on a
-cluster (1.0 x 10^6 and 3.7 x 10^6 unknowns) and are given in `data/angles_level3_cluster.csv`;
-`reproduce.py` does not recompute them. See [cpp/example/maxwell/data/README.md](cpp/example/maxwell/data/README.md).
+The files of a complete run are in `data/maxwell/`. The sphere results for `h = pi/96` were computed on a
+cluster (1.0 x 10^6 and 3.7 x 10^6 unknowns) and are given in `data/maxwell/angles_level3_cluster.csv`;
+`reproduce.py` does not recompute them. See [data/maxwell/README.md](data/maxwell/README.md).
 
 ## *A High-Order Conservative Cut Finite Element Method for Problems in Time-Dependent Domains*, 2024, S. Myrbäck, S. Zahedi.
 

@@ -23,7 +23,7 @@ using namespace globalVariable; // to access some globally defined constants
 // discretized by the wave, Kikuchi and three-field formulations of the paper, on a mesh
 // cut by the level set (unfitted) or on a fitted mesh. The driver assembles A and B on a
 // sequence of meshes and writes them to disk; the eigenvalues are computed by the Python
-// script reproduce.py of this directory.
+// script python/maxwell/reproduce.py.
 //
 //     eigenvalues <geometry> <method> <bc> <output_dir> [levels] [mesh_dir]
 //

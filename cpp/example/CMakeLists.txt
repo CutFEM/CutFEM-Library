@@ -12,7 +12,6 @@ function(add_example FULL_NAME)
                                                     ${PYTHON_INCLUDES})
 endfunction()
 
-add_example(meshing.cpp)
 
 add_example(hyberbolic_conservation_law/DG_CutFEM_ex_1.cpp)
 add_example(hyberbolic_conservation_law/DG_CutFEM_ex_2.cpp)
@@ -35,8 +34,8 @@ add_example(convection_diffusion/coupled.cpp)
 add_example(convection_diffusion/merging.cpp)
 
 
-# Maxwell experiments (see maxwell/data/README.md). Gmsh is optional for `eigenvalues` (it only generates the
-# fitted-ball meshes that are not supplied in maxwell/meshes) and required by the source-problem drivers.
+# Maxwell experiments (see data/maxwell/README.md at the repository root). Gmsh is optional for `eigenvalues` (it only generates the
+# fitted-ball meshes that are not supplied in meshes/maxwell at the repository root) and required by the source-problem drivers.
 add_example(maxwell/eigenvalues.cpp)
 find_path(GMSH_INCLUDE_DIR NAMES gmsh.h)
 find_library(GMSH_LIBRARY NAMES gmsh)

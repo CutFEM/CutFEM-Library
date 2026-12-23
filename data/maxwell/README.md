@@ -1,13 +1,13 @@
 # Data of the Maxwell eigenvalue experiments
 
-The files below are the output of a complete run of `../reproduce.py` (all 19 cases, two or three mesh
-levels each, eigenvalues at level 1) with the driver `../eigenvalues.cpp`, plus the level-3 results of the sphere
+The files below are the output of a complete run of `python/maxwell/reproduce.py` (all 19 cases, two or three mesh
+levels each, eigenvalues at level 1) with the driver `cpp/example/maxwell/eigenvalues.cpp`, plus the level-3 results of the sphere
 that were computed on a cluster. The tables of the paper are generated from them by `reproduce.py tables`;
 the figure of the eigenspace angle is drawn from `angles.csv` by `sphere_eigen.ipynb`. The
 matrices (2.5 GB) are not kept; `reproduce.py` recreates everything except level 3.
 
 To reproduce the data, build the driver (`make eigenvalues`) and run
-`python cpp/example/maxwell/reproduce.py all --out results` from the repository root. `--cases <ids>`,
+`python python/maxwell/reproduce.py all --out results` from the repository root. `--cases <ids>`,
 `--levels N`, `--exe <path>`, `--mesh-dir <dir>` and `--force` select cases, levels, executable and meshes
 (`--help` lists them); all 19 cases at levels 0-2 take about 35 min, up to 9 GB of memory and 2.5 GB of
 disk on a laptop.
@@ -52,7 +52,7 @@ It is marked in `angles_level3_cluster.csv` (`n_eig_source`) and with `*` in the
 * Software of the run: clang 19.1.7 (`-O2`), PETSc 3.21.2, slepc4py 3.21.1, Python 3.12.3,
   numpy 1.26.4, scipy 1.14.1, matplotlib 3.8.4; MUMPS for all factorizations.
 * Machine: macOS, 8 cores, 16 GB; the cut three-field sphere at level 2 needs 9 GB in `angles`.
-* Meshes: `../meshes/` (fitted ball generated with the Gmsh SDK, fitted shell from the CutFEM fork).
+* Meshes: `meshes/maxwell/` (fitted ball generated with the Gmsh SDK, fitted shell from the CutFEM fork).
 * The values agree with the tables and figure of the paper to the printed digits. The figure of the paper is
   the file `figures/sphere_eigen_combined.pdf`; `sphere_eigen.ipynb` redraws it from `angles.csv`
   (the notebook of the paper had these values typed in with three digits).
