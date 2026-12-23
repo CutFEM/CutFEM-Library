@@ -1,6 +1,13 @@
 # About 
 This library contains implementations of CutFEM algorithms on simple numerical examples. It is maintained and developed by Thomas Frachon, Sebastian Myrbäck and Erik Nilsson at the Department of Mathematics, KTH Royal Institute of Technology, Stockholm, Sweden.
 
+The library is free software, licensed under the GNU General Public License, either version 3 or (at your option) any later version (GPL-3.0-or-later); see the file [LICENCE](LICENCE).
+
+# Citing
+
+If you use the library, please cite it, see [CITATION.cff](CITATION.cff) (GitHub's "Cite this repository" button) or:
+
+> T. Frachon, S. Myrbäck, E. Nilsson, *CutFEM-Library*, version 1.0.0, Zenodo, 2026. https://doi.org/10.5281/zenodo.25559856
 
 # Installing the CutFEM Library
 
@@ -20,7 +27,7 @@ This library contains implementations of CutFEM algorithms on simple numerical e
     cmake .. -DCMAKE_CXX_FLAGS=-O2
     ```
     By default, the library is not configured in optimized mode, hence adding the -O2 flag makes the code significantly faster. 
-    
+
 4. **Compile** \
     If you want to compile all files in the [cpp/example](cpp/example) folder, write ```make```.
 
@@ -35,6 +42,7 @@ This library contains implementations of CutFEM algorithms on simple numerical e
 
 
 ## *Cut finite element methods for Maxwell's equations and the role of boundary condition treatment*, 2026, S. Myrbäck, E. Nilsson, S. Zahedi.
+The code used for this paper is version 1.0.0, archived on Zenodo (https://doi.org/10.5281/zenodo.25559856).
 
 This paper investigates two problems: the time-harmonic Maxwell source and eigenvalue problems.
 

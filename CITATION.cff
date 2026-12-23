@@ -13,8 +13,9 @@ authors:
     given-names: Erik
     affiliation: "Institut Montpelliérain Alexander Grothendieck, University of Montpellier"
 repository-code: "https://github.com/CutFEM/CutFEM-Library"
-license: GPL-3.0-only
+license: GPL-3.0-or-later
 version: "1.0.0"
+doi: 10.5281/zenodo.25559856
 keywords:
   - cut finite element method
   - unfitted finite element method
