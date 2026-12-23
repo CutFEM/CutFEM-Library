@@ -7,7 +7,7 @@ The library is free software, licensed under the GNU General Public License, eit
 
 If you use the library, please cite it, see [CITATION.cff](CITATION.cff) (GitHub's "Cite this repository" button) or:
 
-> T. Frachon, S. Myrbäck, E. Nilsson, *CutFEM-Library*, version 1.0.0, Zenodo, 2026. https://doi.org/10.5281/zenodo.25559856
+> S. Myrbäck, T. Frachon, E. Nilsson, *CutFEM-Library*, version 1.0.0, Zenodo, 2026. https://doi.org/10.5281/zenodo.25559856
 
 # Installing the CutFEM Library
 
