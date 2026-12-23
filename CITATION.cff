@@ -4,11 +4,11 @@ title: "CutFEM-Library"
 abstract: "C++ library for cut finite element methods (CutFEM) on unfitted meshes, with examples and the code for the numerical experiments of the cited articles."
 type: software
 authors:
-  - family-names: Frachon
-    given-names: Thomas
   - family-names: Myrbäck
     given-names: Sebastian
     affiliation: "Department of Mathematics, KTH Royal Institute of Technology"
+  - family-names: Frachon
+    given-names: Thomas
   - family-names: Nilsson
     given-names: Erik
     affiliation: "Institut Montpelliérain Alexander Grothendieck, University of Montpellier"
